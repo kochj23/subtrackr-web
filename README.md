@@ -1,43 +1,61 @@
-# Astro Starter Kit: Minimal
+# subtrackr-web
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Marketing website for **[SubTrackr](https://github.com/bscott/subtrackr)** — a
+self-hosted, privacy-first subscription tracker.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Built with [Astro](https://astro.build) as a static site and deployed to
+[subtrackr.xyz](https://subtrackr.xyz) via GitHub Pages.
 
-## 🚀 Project Structure
+## Tech stack
 
-Inside of your Astro project, you'll see the following folders and files:
+- **Astro 5** (static output, no client framework)
+- Plain CSS with design tokens (the "Deep Ocean" palette) defined in
+  `src/layouts/Base.astro`
+- Google Fonts: DM Serif Display, DM Sans, JetBrains Mono
+
+## Project structure
 
 ```text
 /
-├── public/
+├── public/              # static assets (favicon, logo, CNAME)
 ├── src/
+│   ├── layouts/
+│   │   └── Base.astro   # <html> shell: head/meta, global styles, fonts
+│   ├── components/      # page sections (Nav, Hero, Features, Themes, …)
 │   └── pages/
-│       └── index.astro
-└── package.json
+│       └── index.astro  # the single landing page
+└── astro.config.mjs     # site URL + static output config
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The landing page (`src/pages/index.astro`) composes the section components
+inside `Base.astro`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Local development
 
-Any static assets, like images, can be placed in the `public/` directory.
+Requires Node.js (18+).
 
-## 🧞 Commands
+```sh
+npm install       # install dependencies
+npm run dev       # start the dev server at http://localhost:4321
+```
 
-All commands are run from the root of the project, from a terminal:
+## Commands
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| Command           | Action                                        |
+| :---------------- | :-------------------------------------------- |
+| `npm install`     | Install dependencies                          |
+| `npm run dev`     | Start the local dev server (`localhost:4321`) |
+| `npm run build`   | Build the production site to `./dist/`        |
+| `npm run preview` | Preview the production build locally          |
+| `npm run astro`   | Run Astro CLI commands (`astro check`, etc.)  |
 
-## 👀 Want to learn more?
+## Deployment
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Pushes to `main` are built and published to GitHub Pages by
+`.github/workflows/deploy.yml`. The custom domain is configured via
+`public/CNAME` (`subtrackr.xyz`) and `site` in `astro.config.mjs`.
+
+## Related
+
+- [bscott/subtrackr](https://github.com/bscott/subtrackr) — the SubTrackr
+  application itself.
